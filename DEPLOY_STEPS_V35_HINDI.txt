@@ -1,0 +1,40 @@
+NOHAR AI V36 — वेबसाइट + AI Backend एक Cloudflare Worker, और सिर्फ़ एक Android APK
+=======================================================================
+
+महत्वपूर्ण: इस ZIP से Cloudflare पर आपके अकाउंट में अपने-आप deployment नहीं हो सकता। उसके लिए आपके Cloudflare account का login/API authorization जरूरी है। नीचे एक बार deploy करना होगा।
+
+A. Cloudflare Worker deploy (कंप्यूटर पर)
+1. Node.js 20+ install करें, ZIP extract करें, project folder में terminal खोलें।
+2. npm install
+3. npx wrangler login
+4. Provider keys को Worker Secrets में डालें (जिस provider का उपयोग करना है):
+   npx wrangler secret put GEMINI_API_KEY
+   npx wrangler secret put GROQ_API_KEY
+   npx wrangler secret put OPENROUTER_API_KEY
+   npx wrangler secret put CEREBRAS_API_KEY
+   npx wrangler secret put MISTRAL_API_KEY
+   npx wrangler secret put TAVILY_API_KEY  (web search)
+5. npm run build:www
+6. npx wrangler deploy
+7. Terminal में दिखा https://....workers.dev URL कॉपी करें। यही live website और backend दोनों है। इसे खोलकर /health जोड़कर जाँचें।
+
+B. एक ही Android APK (GitHub Actions)
+1. इस पूरे project को अपने GitHub repository में upload/push करें।
+2. GitHub → Actions → Build Android APK (debug) → Run workflow।
+3. backend_url में ऊपर मिला पूरा Worker URL डालें (https:// से शुरू)।
+4. Workflow tests चलाएगा, उसी Worker URL को APK में embed करेगा, और एक app-debug.apk artifact देगा।
+5. Artifact download करके install करें। कोई Server APK, Termux या दूसरी APK नहीं चाहिए।
+
+C. API Key सुरक्षा
+- Provider API keys केवल Cloudflare Worker Secrets में रखें। APK, backend-config.js, GitHub source या ZIP में कभी नहीं।
+- .dev.vars को ZIP/GitHub में न डालें। पहले share की गई keys revoke/rotate करें।
+- APP_TOKEN वैकल्पिक है। यदि इसे configure करते हैं तो APK/वेब UI में वही token भी configure करना पड़ेगा; शुरुआती setup में इसे खाली रखें।
+
+D. जाँच
+- npm test
+- npm run check
+- npm run build:www
+- Android APK build workflow में Playwright browser E2E और Gradle build भी चलते हैं।
+- Live provider calls और वास्तविक फोन के microphone/camera/offline checks deployment के बाद ही सत्यापित होंगे।
+
+मोबाइल पर केवल ZIP extract करना deployment नहीं है। Cloudflare authorization के बिना मैं आपके अकाउंट में Worker deploy या वास्तविक APK generate नहीं कर सकता।

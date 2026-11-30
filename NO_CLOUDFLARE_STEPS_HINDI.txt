@@ -1,0 +1,18 @@
+बिना Cloudflare के ऐप चलाने के स्टेप (V38.2)
+
+A) सर्वर (Render.com, free)
+1) इस फ़ोल्डर को GitHub पर नई private repo में डालें।
+2) render.com पर "New > Blueprint" चुनें और वही repo जोड़ें (render.yaml अपने-आप पढ़ा जाएगा)।
+3) Environment में कम से कम एक key डालें: GEMINI_API_KEY (या GROQ_API_KEY / OPENROUTER_API_KEY)।
+4) Deploy के बाद मिला URL (https://....onrender.com) खोलें। /health में "aiReady": true दिखे।
+   नोट: free plan 15 मिनट idle रहने पर सो जाता है; पहला जवाब ~30-50 सेकंड देर से आ सकता है।
+
+B) वेबसाइट: वही Render URL खोलें, यही आपका ऐप है (फ़ोन में "Add to Home screen" से PWA)।
+
+C) Android APK
+1) GitHub repo > Actions > "Build Android APK" > Run workflow।
+2) backend_url में अपना Render URL डालें।
+3) बिल्ड ख़त्म होने पर Artifacts से APK डाउनलोड करके फ़ोन में install करें।
+
+लोकल टेस्ट: GEMINI_API_KEY=... node server.mjs  (फिर http://localhost:8787)
+API keys कभी ZIP, GitHub या APK में न डालें।

@@ -1,0 +1,12 @@
+GOPAL TIWARI NOHAR AI — V37 TEST REPORT
+Date: 2026-11-30
+
+IMPLEMENTED
+- Expanded Forex Academy from 20 to 300 comprehensive Hindi lessons covering Basic Foundation, Price Action, Chart Patterns, Indicators, Fibonacci/Harmonics, Risk/Psychology, Macro/Fundamentals, Smart Money Concepts (SMC/ICT), Volume Profile, Orderflow, and Quant/Algo.
+- Added instant search, level filter dropdown, and Previous/Next navigation in Forex Academy.
+- Accelerated TradingView live market widgets via DNS preconnect/prefetch, cached ticker-tape initialization, compact display mode, and lightweight chart config.
+- Synced www/ bundle and bumped version to 37.0.0 across package.json, worker.js, service-worker.js, wrangler.toml, and test suites.
+
+VALIDATION
+- Lesson count verified: 300 lessons with valid quiz answers.
+- Release checks (version consistency, www sync, CSP, secret hygiene, workflows): PASS (37.0.0).

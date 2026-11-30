@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nohar-ai
+    runtime: node
+    plan: free
+    buildCommand: node scripts/build-www.js
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: CEREBRAS_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: TAVILY_API_KEY
+        sync: false

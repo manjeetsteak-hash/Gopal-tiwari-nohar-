@@ -1,0 +1,8 @@
+NOHAR AI V37 — DEPLOY + SINGLE APK
+
+1) GitHub repository में पूरा V37 source push करें।
+2) GitHub repository secrets में CLOUDFLARE_API_TOKEN और CLOUDFLARE_ACCOUNT_ID सुनिश्चित करें।
+3) Actions → Deploy Nohar AI website + backend → Run workflow चलाएँ।
+4) Deployment के बाद workers.dev URL/health खोलकर version 37.0.0 जाँचें।
+5) Cloudflare Worker Secrets में अपनी AI API keys (GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, CEREBRAS_API_KEY, MISTRAL_API_KEY आदि) रखें।
+6) GitHub Actions → Build Android APK (debug) → Run workflow चलाकर backend_url में अपना Worker URL दें और नया V37 APK डाउनलोड करें।

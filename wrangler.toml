@@ -1,0 +1,12 @@
+name = "gopal-tiwari-nohar-ai-v41"
+main = "worker.js"
+compatibility_date = "2026-11-30"
+
+[assets]
+directory = "./www"
+binding = "ASSETS"
+run_worker_first = true
+
+# API keys are Cloudflare Worker Secrets only. Never put them in this file,
+# the website bundle, the APK, or the ZIP archive.
+# Optional: APP_TOKEN secret; ALLOWED_ORIGINS only for a separate trusted domain.

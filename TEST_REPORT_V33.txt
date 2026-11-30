@@ -1,0 +1,36 @@
+GOPAL TIWARI NOHAR AI — V33.0 TEST REPORT
+Date: 2026-11-29
+
+AUTOMATED TESTS RUN IN THIS BUILD ENVIRONMENT
+- node test-local.js: PASS (82 PASS, 0 FAIL)
+- node scripts/build-www.js: PASS (10 files copied to www/)
+- node scripts/check-release.js: PASS (33.0.0)
+- node --check app.js: PASS
+- node --check worker.js: PASS
+- node --check forex-data.js: PASS
+- node --check tools-data.js: PASS
+- node --check tests/e2e.js: PASS
+- ZIP integrity: checked after packaging
+
+NOT VERIFIED HERE
+- Browser E2E: NOT RUN; Playwright package is not installed in this environment.
+- Android APK: NOT BUILT; Android SDK/Gradle project is not provisioned here.
+- Real phone, microphone, camera/file picker, OCR, and native sharing: NOT TESTED.
+- Real AI provider keys, quotas, Tavily web search, Cloudflare Worker deployment/KV, and production CORS: NOT TESTED.
+- TradingView live embeds/data: NOT verified against a live device/network.
+
+IMPORTANT
+The ZIP contains source code and build workflows, not API keys, a deployed backend,
+a signed APK, or a production deployment. Follow DEPLOY_STEPS_V33_HINDI.txt and
+APK_BUILD_HINDI.txt. GitHub Actions can build the debug APK after the source is
+pushed to a GitHub repository and the workflow is run. A signed Play Store APK
+requires a private signing keystore and owner-controlled credentials.
+
+PROVIDER PATCH (V33 PROVIDER UPDATE)
+- Added Cerebras OpenAI-compatible endpoint support (CEREBRAS_API_KEY; model override CEREBRAS_MODEL).
+- Added Mistral OpenAI-compatible endpoint support (MISTRAL_API_KEY; model override MISTRAL_MODEL).
+- Added both providers to health configuration, smart routing, speed chain and fallback order.
+- Existing Gemini, Groq, OpenRouter, OpenAI and Anthropic compatibility retained.
+- No API key values are embedded in source, www build, APK workflow, or ZIP.
+- Local tests rerun after patch: node test-local.js PASS; node scripts/build-www.js PASS; node scripts/check-release.js PASS; node --check worker.js PASS.
+- Real provider requests and Cloudflare deployment NOT tested because secrets have not been deployed.

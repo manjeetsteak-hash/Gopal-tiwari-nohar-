@@ -1,0 +1,30 @@
+APK बनाना (V34)
+===============
+तरीका 1: बिना कंप्यूटर/Android Studio के (GitHub Actions)
+ 1) GitHub पर नया private repo बनाएँ और इस folder की सारी फाइलें upload करें (.github folder समेत, छुपा हुआ फोल्डर है, उसे भी जोड़ें)।
+ 2) Repo > Actions > "Build Android APK (debug)" > Run workflow।
+ 3) 5-10 मिनट बाद उसी run के Artifacts में "nohar-ai-34.0.0-debug-apk" डाउनलोड करें; ZIP खोलकर app-debug.apk फोन में install करें (Unknown sources की अनुमति देनी होगी)।
+ 4) अगर run लाल हो जाए: उस कदम का log कॉपी करके भेजें। Manifest वाले कदम में warning दिखे तो भी भेजें (माइक के लिए ज़रूरी है)।
+ यह DEBUG APK है, Play Store के लिए नहीं।
+
+तरीका 2: अपने कंप्यूटर पर
+ npm install
+ node scripts/build-www.js
+ npx cap add android
+ android/app/src/main/AndroidManifest.xml में ये तीन बदलाव करें:
+   (a) <uses-permission android:name="android.permission.RECORD_AUDIO" /> जोड़ें
+   (b) </manifest> से ठीक पहले जोड़ें:
+       <queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>
+       (Android 11+ पर इसके बिना माइक "उपलब्ध नहीं" दिखता है)
+   (c) android:allowBackup="true" को "false" करें (API keys backup में न जाएँ)
+ npx cap sync android
+ cd android && ./gradlew assembleDebug
+ APK: android/app/build/outputs/apk/debug/app-debug.apk
+
+Signed release (Play Store/शेयरिंग के लिए)
+ Android Studio > Build > Generate Signed Bundle/APK। Keystore फाइल और पासवर्ड निजी रखें, GitHub में कभी न डालें (.gitignore में *.keystore है)। Keystore खो गया तो ऐप अपडेट नहीं हो पाएगा।
+
+इस APK में कौन से plugin हैं
+ speech-recognition (माइक), filesystem + share (चैट सेव/शेयर)। तीनों package.json में हैं; npm install से आ जाते हैं।
+
+V34: सिर्फ़ एक Nohar AI APK बनती है। अलग Server APK/companion APK/Termux की जरूरत नहीं। पहले Cloudflare Worker deploy करें; फिर APK में Settings > Cloudflare Backend URL में उसी workers.dev URL को एक बार सेव करें। API keys Worker Secrets में रहेंगी, APK में नहीं।

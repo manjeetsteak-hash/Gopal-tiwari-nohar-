@@ -1,0 +1,4 @@
+V40.0.0 — Fast Provider Routing + Gemini Fallback + V40 Sync
+- Prioritized fast providers (Groq / Cerebras) in default & fast routing chains with 1100ms hedging in Fast mode.
+- Added automatic Gemini model fallback (configured model -> gemini-3.8-flash -> gemini-2.5-flash) on 404 / 503 ("high demand").
+- Kept self-contained APK build workflow, 300 Forex lessons, and superfast TradingView widgets synced in www/.

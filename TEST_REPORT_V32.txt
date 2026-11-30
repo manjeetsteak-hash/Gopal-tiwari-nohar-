@@ -1,0 +1,7 @@
+V32.0 TEST REPORT (2026-11-29)
+node test-local.js : 82 PASS, 0 FAIL
+node scripts/build-www.js : PASS (10 app files copied)
+node scripts/check-release.js : PASS (32.0.0)
+node tests/e2e.js : NOT RUN — Playwright package install timed out; system Chromium headless launch also timed out in this environment. CI workflow now installs Chromium and runs E2E.
+Android APK : NOT BUILT in this environment (Android SDK/Gradle project not provisioned).
+Real device/API/Cloudflare : NOT TESTED. Requires user device, real provider keys, deployed Worker and account access.

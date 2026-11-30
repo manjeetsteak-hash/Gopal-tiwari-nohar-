@@ -1,0 +1,5 @@
+V37.0.0 — 300 Forex Lessons + Superfast TradingView
+- Expanded Forex Academy from 20 to 300 full Hindi lessons covering Basic Foundation, Price Action, Chart Patterns, Technical Indicators, Fibonacci & Harmonics, Risk Management & Psychology, Fundamental/Macro Analysis, Smart Money Concepts (SMC/ICT), Volume Profile, Orderflow, and Quantitative/Algorithmic Trading.
+- Added instant search, level filter dropdown, and Previous/Next lesson navigation in Forex Academy.
+- Accelerated TradingView live market widgets via DNS preconnect, cached ticker-tape initialization, compact display mode, and streamlined chart options.
+- Bumped version across package.json, worker.js, service-worker.js, wrangler.toml, and test suites to 37.0.0.

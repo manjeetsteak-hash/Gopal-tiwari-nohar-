@@ -1,0 +1,13 @@
+GOPAL TIWARI NOHAR AI — V33.0
+
+V33 is a clean release packaging/version pass based on the V32 source tree.
+- Version aligned to 33.0.0 in package metadata, Worker health response, service-worker cache, and Wrangler project name.
+- Rebuilt the www/ website payload from the authoritative app source.
+- Added a version-specific Hindi deployment guide and a truthful automated-test report.
+- Kept the V32 feature set: multi-provider AI routing/fallback, streaming, web-search integration, local chat history, file/image/PDF/OCR support, Hindi voice features, forex lessons/quizzes, tools library, light/dark themes, PWA and Capacitor Android workflow.
+
+No claim is made that real API keys, Cloudflare deployment, browser E2E, real-device behavior,
+or a signed Android APK have been verified in this environment.
+
+
+Provider update: Added Cerebras and Mistral Worker integrations using Cloudflare secrets, model overrides, smart routing and fallback. Existing providers retained. Keys are intentionally not included in this archive.

@@ -1,0 +1,27 @@
+GOPAL TIWARI NOHAR AI — V34.0 TEST REPORT
+Date: 2026-11-30
+
+AUTOMATED SOURCE / MOCKED WORKER TESTS
+- npm run build:www: PASS (10 website assets copied to www/)
+- npm test: PASS (86 checks, 0 failures; includes mocked provider/Worker behavior and release validation)
+- npm run check: PASS (release checks OK, version 34.0.0)
+- node --check app.js, worker.js, service-worker.js, tests/e2e.js, scripts/check-release.js, test-local.js: PASS
+- ZIP integrity: checked after packaging
+
+V34 CHANGES VERIFIED IN SOURCE
+- Chat-first startup and slide-out menu; existing sections remain linked from menu.
+- Frontend direct provider-key entry and direct Gemini/Groq calls removed.
+- Legacy local gtn15_gkey/gtn15_qkey values cleared at startup.
+- Worker can serve the website from its ASSETS binding and handle /health + AI API from the same origin.
+- Capacitor app continues to use the same Worker URL; only one Nohar AI APK artifact is produced by the workflow.
+- .dev.vars excluded from release archive.
+
+NOT VERIFIED / STILL REQUIRED
+- Browser Playwright E2E was not run: npm install timed out in this environment and Playwright is unavailable here. E2E test source syntax was checked.
+- Cloudflare Worker deployment was not performed; no Cloudflare account authorization or Worker secrets were supplied to this build process.
+- Real provider API calls, provider quotas, Tavily search and production abuse controls were not tested.
+- Android APK was not built (Android SDK/Gradle toolchain not provisioned here).
+- Physical Android device, microphone, camera/file picker, OCR, native share, offline behavior and TradingView live embeds still require device testing.
+
+DEPLOYMENT REQUIREMENT
+Deploy using DEPLOY_STEPS_V34_HINDI.txt. Cloudflare deployment serves both the website and API from one workers.dev URL. On Android, save that URL once in Settings > Cloudflare Backend URL. No companion Server APK, Termux, or second APK is required.

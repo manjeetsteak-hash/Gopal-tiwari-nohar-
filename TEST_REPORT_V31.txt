@@ -1,0 +1,6 @@
+V31.0 TEST REPORT (2026-11-29)
+node test-local.js : 82 PASS, 0 FAIL
+node scripts/build-www.js : PASS (10 app files copied)
+node scripts/check-release.js : PASS (31.0.0)
+node tests/e2e.js : NOT RUN — Playwright install was attempted but npm install timed out in this environment; Chromium/browser E2E remains unverified.
+NOT tested on real phone: real provider API keys/quotas, Cloudflare deployment, native microphone, TradingView live feed, OCR, Android/Gradle APK build, signed release.

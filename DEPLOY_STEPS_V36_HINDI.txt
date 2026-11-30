@@ -1,0 +1,23 @@
+NOHAR AI V36 — DEPLOY + SINGLE APK
+
+1) GitHub repository में पूरा V36 source push करें.
+2) GitHub repository secrets में CLOUDFLARE_API_TOKEN और CLOUDFLARE_ACCOUNT_ID जोड़ें.
+3) Actions → Deploy Nohar AI website + backend → Run workflow.
+4) Deployment log से workers.dev URL कॉपी करें. URL/health खोलें. Health JSON में version 36.0.0 और status ready/degraded देखें.
+5) Cloudflare Worker → Settings → Variables and Secrets में कम-से-कम एक provider key Secret के रूप में जोड़ें: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, CEREBRAS_API_KEY, MISTRAL_API_KEY, OPENAI_API_KEY या ANTHROPIC_API_KEY. Web search के लिए TAVILY_API_KEY अलग है.
+6) Worker redeploy करें और /health पर providers में चुने गए provider का true होना जाँचें.
+7) GitHub Actions → Build Android APK (debug) → Run workflow. backend_url में उसी deployed Worker का HTTPS URL दें.
+8) E2E tests और Gradle build पास होने के बाद APK artifact डाउनलोड कर मुख्य ऐप install करें. अलग Server APK या Termux नहीं चाहिए.
+
+Local checks:
+  npm install
+  npm test
+  npm run check
+  npm run build:www
+  npm run diagnose
+
+ध्यान दें:
+- diagnose में backend URL/Provider secrets न होने पर WARN सामान्य है, जब तक deployment नहीं हुआ.
+- /health केवल configuration presence बताता है; provider key सच में valid है या quota है, यह live request से ही पता चलेगा.
+- API key APK, GitHub source, backend-config.js या ZIP में न रखें.
+- Auto-recovery अस्थायी network error पर एक बार retry करती है. Invalid key, quota समाप्त, account disabled या गलत URL को बिना owner action के बदल नहीं सकती.

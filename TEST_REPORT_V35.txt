@@ -1,0 +1,26 @@
+GOPAL TIWARI NOHAR AI — V35.0 TEST REPORT
+Date: 2026-11-30
+
+PASSED
+- npm run build:www: PASS (11 website assets copied to www/)
+- npm run check: PASS (release checks OK, version 35.0.0)
+- npm test: PASS (all existing local source + mocked Worker checks passed)
+- JavaScript syntax: app.js, worker.js, backend-config.js, scripts/configure-backend.js, tests/e2e.js, test-local.js: PASS
+- Backend URL config generator: valid HTTPS Worker URL accepted; non-HTTPS URL rejected
+- ZIP contents scanned for .dev.vars and API-key-like literals before packaging
+
+V35 IMPLEMENTATION
+- Native Capacitor app prefers embedded Worker URL from backend-config.js. It no longer treats https://localhost as its API endpoint.
+- Website uses same-origin Worker API.
+- Added build-time URL injector for the one Android APK.
+- APK GitHub Actions workflow requires backend_url for manual runs; tag builds can use GitHub secret NOHAR_BACKEND_URL.
+- Added manual Cloudflare deploy workflow requiring GitHub secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+- Website and AI API are served from one Cloudflare Worker. No companion Server APK or Termux is required.
+- Provider keys are never embedded in backend-config.js or APK.
+
+NOT COMPLETED / NOT VERIFIED (requires account/device access)
+- Cloudflare Worker has NOT been deployed; the actual workers.dev URL does not yet exist.
+- Provider secrets must still be added to Cloudflare Worker Secrets.
+- Android APK has NOT been built; run Build Android APK workflow after deploying Worker and provide backend_url (or set NOHAR_BACKEND_URL secret).
+- Browser Playwright E2E was attempted but Playwright is not installed in this environment.
+- Real provider requests, live search, and physical-device microphone/camera/OCR/offline checks remain pending.

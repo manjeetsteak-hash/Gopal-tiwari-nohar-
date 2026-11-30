@@ -1,0 +1,41 @@
+NOHAR AI V34 — एक ही Cloudflare Worker पर वेबसाइट + AI Backend
+=============================================================
+इस रिलीज़ में वेबसाइट (www assets) और AI API एक ही Cloudflare Worker deployment से चलते हैं।
+Android में सिर्फ़ एक Nohar AI APK होगी। कोई Server APK, Termux या दूसरी APK install नहीं करनी है।
+
+1) ZIP extract करें और project folder में terminal खोलें। Node.js 18+ और npm आवश्यक हैं।
+2) npm install
+3) npx wrangler login   (Cloudflare account से अनुमति दें)
+4) Cloudflare secrets जोड़ें (केवल जिन providers का उपयोग करना है):
+   npx wrangler secret put GEMINI_API_KEY
+   npx wrangler secret put GROQ_API_KEY
+   npx wrangler secret put OPENROUTER_API_KEY
+   npx wrangler secret put CEREBRAS_API_KEY
+   npx wrangler secret put MISTRAL_API_KEY
+   npx wrangler secret put TAVILY_API_KEY   (web search के लिए)
+   APP_TOKEN वैकल्पिक है; यदि सेट करें तो ऐप की Settings में वही token देना होगा।
+5) npm run build:www
+6) npx wrangler deploy
+   Deployment output में https://....workers.dev URL मिलेगा। यही वेबसाइट और backend दोनों का URL है।
+7) उसी URL को खोलें। वेबसाइट अपने origin से backend API call करेगी; अलग Pages project की जरूरत नहीं।
+8) Android APK के लिए इस Worker URL को Settings > Cloudflare Backend URL में एक बार सेव करें।
+   (आगे APK में इसे default embed करने के लिए deployment URL उपलब्ध होने पर build config update किया जा सकता है।)
+
+Android APK — केवल एक APK
+-------------------------
+GitHub repository में source push करें। Actions > Build Android APK (debug) > Run workflow.
+Artifact में एक ही app-debug.apk मिलेगा। उसमें backend APK शामिल नहीं है और अलग server APK की जरूरत नहीं।
+
+Security
+--------
+- API keys सिर्फ Cloudflare Worker Secrets में रखें।
+- .dev.vars, API keys, token या signing keystore को ZIP/GitHub में न डालें।
+- पहले साझा की गई असली keys हों तो provider dashboard में revoke/rotate करें।
+- Worker URL सार्वजनिक हो सकता है; rate limiting मौजूद है। सार्वजनिक release से पहले abuse controls और billing limits जाँचें।
+
+Checks
+------
+npm test
+npm run check
+npm run build:www
+Real provider calls, Cloudflare deployment, Android APK build और physical-device checks अलग से करने होंगे।

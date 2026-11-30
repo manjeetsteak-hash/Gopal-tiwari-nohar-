@@ -1,0 +1,9 @@
+V36.0.0 — Safe Self-Diagnostics + Recovery
+- Added one retry for transient browser network TypeErrors; aborts and HTTP failures are not retried.
+- Added actionable HTTP error hints and surfaced Worker request IDs to help pinpoint server-side failures.
+- Worker /health now reports readiness, configured provider count, web-search readiness, auth state, and rate-limit mode without revealing secrets.
+- Added safe recovery for corrupted local chat-history storage.
+- Updated service-worker cache name to v36 so stale V35 app shell is invalidated.
+- Added npm run diagnose for offline source/configuration checks; it never prints secret values.
+- Removed stale V34 Worker referer metadata from OpenRouter requests.
+- No claim of live deployment, live provider validation, or physical Android testing: these require the user's Cloudflare/GitHub account and device.

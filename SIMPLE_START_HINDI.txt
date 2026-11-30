@@ -1,0 +1,9 @@
+V34 में AI चलाने के लिए कोई API key फोन में नहीं डालनी है।
+
+1) Cloudflare Worker deploy करने के लिए DEPLOY_STEPS_V34_HINDI.txt पढ़ें।
+2) Gemini/Groq आदि की API keys Cloudflare Worker Secrets में डालें।
+3) वेबसाइट Worker के उसी URL पर खुलेगी और backend same-origin से चलेगा।
+4) Android APK में Settings > Cloudflare Backend URL में workers.dev URL एक बार सेव करें।
+5) फिर सिर्फ़ एक Nohar AI APK install करें। कोई Server APK, Termux या दूसरी APK नहीं चाहिए।
+
+अगर /health में providers false दिखें तो संबंधित provider Secret सेट नहीं हुआ है। API keys कभी वेबसाइट, ZIP, GitHub या APK में न रखें।

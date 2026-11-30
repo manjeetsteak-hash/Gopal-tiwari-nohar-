@@ -1,0 +1,4 @@
+V41.0.0 — Supersonic Turbo Mode + 0ms Server Pre-Wake + 300 Forex Lessons
+- Supersonic Fast Mode: Added ultra-fast 8B instant model routing (llama-3.1-8b-instant on Groq, llama3.1-8b on Cerebras), compact FAST_SYSTEM prompt, 2-message fast context window, 1536 max_tokens cap, and 650ms provider hedging.
+- 0ms Immediate Server Pre-Wake: App triggers backend /health pre-warm immediately on boot (0ms) so Render/Edge backend wakes before user finishes typing.
+- Kept Gemini 3.8/2.5 fallback, 300 Forex lessons, superfast TradingView widgets, and self-contained APK build workflow synced in www/.

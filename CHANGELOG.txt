@@ -1,0 +1,138 @@
+V38.0 (Ultra-Fast Engine + 300 Forex Lessons)
+- TradingView Chart-First Priority Rendering: पहले मेन लाइव चार्ट लोड होता है और Ticker-Tape को requestIdleCallback पर शिफ्ट किया गया है; साथ ही tradingview-widget.com के लिए preconnect जोड़ा गया है।
+- Ultra-Fast AI Hedging: Fast mode में multi-provider race (hedgeMs) को 3500ms से घटाकर 1600ms किया गया है ताकि पहला शब्द दोगुनी तेज़ी से आए।
+- Zero-Latency Data Pre-Warming: ऐप खुलने के बाद बैकग्राउंड idle समय में 300 Forex Lessons और 293 Tools को प्री-लोड किया जाता है।
+- DocumentFragment DOM बैचिंग और ऑटो-स्क्रॉल एक्टिव पाठ चिप के साथ 300 लेसन्स की रेंडरिंग को इंस्टेंट बनाया गया।
+
+V37.0 (300 Forex Lessons + Superfast TradingView)
+- Forex Academy को 20 से बढ़ाकर पूरे 300 विस्तृत पाठों (Basic से Ultra-Advanced: Price Action, Chart Patterns, Indicators, Fibonacci/Harmonics, Risk/Psychology, Macro/Fundamentals, SMC/ICT, Volume Profile, Orderflow, Quant/Algo) तक विस्तारित किया।
+- 300 पाठों में त्वरित खोज (Search), लेवल फ़िल्टर (Beginner/Intermediate/Advanced/Ultra Advanced) और पिछला/अगला नेविगेशन जोड़ा।
+- TradingView लाइव डेटा को सुपरफ़ास्ट बनाने के लिए s3.tradingview.com preconnect/dns-prefetch, compact ticker-tape कैशिंग और हल्का चार्ट कॉन्फ़िगरेशन लागू किया।
+- Service Worker कैश को v37-0-0 पर अपडेट किया और सभी ऑफ़लाइन/रिलीज़ टेस्ट पास किए।
+
+GOPAL TIWARI NOHAR AI — CHANGELOG (सबसे नया ऊपर)
+=================================================
+V34.0 (Chat-first + single Worker + no companion APK)
+- ऐप अब सीधे AI Chat पर खुलता है; सभी मौजूदा सेक्शन slide-out menu में हैं।
+- Cloudflare Worker अब www/ assets और AI API दोनों serve करता है; एक ही workers.dev deployment।
+- Frontend/Android से direct Gemini/Groq calls और API-key input हटाए; provider keys सिर्फ़ Worker Secrets में।
+- Android workflow सिर्फ़ एक Nohar AI APK बनाता है; कोई अलग Server APK नहीं।
+- Forex, Indian market, Academy, 293 Tools, Library, chat history, voice, attachments और themes बरकरार।
+- Local provider keys का पुराना storage startup पर साफ़ होता है।
+
+V31.0 (डिज़ाइन और टेस्ट सेटअप सुधार)
+- Light theme को ivory/cream + champagne-gold accents में बदला; Dark theme को charcoal + champagne-gold में मिलाया। हल्की, कम-विजुअल-noise पृष्ठभूमि जोड़ी।
+- CSP के कारण inline onload handler ब्लॉक होने की समस्या हटाई; Google Fonts stylesheet अब सीधे लोड होती है (फॉन्ट न आए तो system fallback रहेगा)।
+- Playwright को devDependency बनाया ताकि E2E टेस्ट की dependency npm install से मिले; Chromium browser अलग से install करना होगा।
+- V30 के मौजूदा source/worker tests दोबारा चलाए; वास्तविक फोन, असली API providers, Cloudflare और APK build अभी भी device/deployment परीक्षण माँगते हैं।
+
+V30.0 (फाइनल रिलीज़ की तैयारी)
+- नया: scripts/check-release.js (npm run check): version सब जगह एक जैसा, www/ में ज़रूरी फाइलें, offline cache सूची, manifest icons, कहीं API key जैसा टेक्स्ट तो नहीं, APK workflow के ज़रूरी कदम। test-local.js इसे अपने-आप चलाता है।
+- नया e2e: असली APK वाला www/ folder (build-www.js से बना) अलग serve करके स्मोक टेस्ट: ऐप खुलता है, चैट, टूल्स, फॉरेक्स पाठ, सेटिंग (अगर कोई फाइल www में रखना भूल गई हो तो यह पकड़ लेगा)।
+- APK workflow: manifest के तीनों बदलाव (माइक permission, speech queries, allowBackup=false) एक कदम में, गड़बड़ी हो तो build log में साफ़ warning और पूरा manifest दिखता है; टेस्ट/release-check APK बनने से पहले चलते हैं; concurrency + 30 मिनट timeout; APK artifact का नाम version के साथ (nohar-ai-30.0.0-debug-apk)।
+- सारे गाइड (README, DEPLOY, APK_BUILD, SIMPLE_START, DEVICE_TEST_CHECKLIST) V30 के हिसाब से दोबारा लिखे; checklist 17 → 31 जाँचें।
+- package.json: "check" script, engines node>=18। पुरानी अलग-अलग CHANGELOG फाइलें इसी एक फाइल में।
+
+V29.0 (आराम: सेटिंग, आवाज़, ऑफ़लाइन)
+- बैकएंड सेटिंग में "दिखावट और आवाज़": थीम (फोन के अनुसार / हल्की / गहरी), अक्षर का आकार (4 स्तर), बोलकर लिखने की भाषा (हिंदी / English India)। तुरंत लागू, फोन में याद रहती हैं; TradingView चार्ट भी चुनी थीम पर चलते हैं।
+- BUG FIX "🔊 पढ़ें": पहले यह पूरा बबल पढ़ता था, यानी "कॉपी / शेयर / फिर से" बटन और "⚡ 1.2s पहला शब्द" वाली टाइमिंग लाइन भी बोल देता था, और markdown के * # ` भी। अब सिर्फ़ आख़िरी जवाब का साफ़ टेक्स्ट पढ़ता है; हिंदी जवाब पर hi-IN, English पर en-IN।
+- ऑफ़लाइन होने पर भेजते ही साफ़ संदेश (सवाल बॉक्स में सुरक्षित, नेटवर्क कॉल नहीं); ऑफ़लाइन/ऑनलाइन होने पर ऊपर चेतावनी आती-जाती है।
+- सवाल का बॉक्स अब टेक्स्ट के साथ बढ़ता है (अधिकतम 120px), माइक/टूल से भरने पर भी।
+- टूल्स: "हाल में" पंक्ति (आख़िरी 6 इस्तेमाल किए टूल)।
+- बटन और चिप थोड़े बड़े (टच के लिए 44px/36px)।
+- 14 नए e2e टेस्ट।
+
+V28.0 (Cloudflare Worker मज़बूत)
+- गंभीर सुरक्षा fix: provider की error में आपकी API key का हिस्सा (जैसे OpenAI का "Incorrect API key provided: sk-...") ऐप तक पहुँच सकता था। अब सारे error (JSON और stream दोनों) से आपकी secrets और key जैसे पैटर्न (sk-, AIza, gsk_, tvly- ...) [hidden] हो जाते हैं।
+- App Token की जाँच constant-time (timing attack से बचाव)।
+- /models endpoint पहले बिना token/rate-limit के खुला था; अब token (अगर लगा है) और rate limit दोनों लागू।
+- हर जवाब में X-Request-Id; Worker के अंदर की गड़बड़ी पर {"error","requestId"} मिलता है और CORS header बना रहता है (पहले browser में "CORS error" दिखकर असली वजह छुप जाती थी)। Cloudflare logs में सिर्फ़ rid/path/status/ms लिखा जाता है, सवाल-जवाब नहीं।
+- /health में limits (prompt 18000, history 12, फाइलें 3, 30 req/मिनट) और features सूची अपडेट।
+- mode string की लंबाई सीमित।
+- 14 नए worker टेस्ट (leak, token, /models, 500 path, oversize/invalid JSON)।
+नोट: Worker बदला है, इसलिए Cloudflare पर नया worker.js दोबारा deploy करना होगा (APK/website अपने-आप नहीं बदलते)।
+
+V27.0 (सुरक्षा)
+- JS अब अलग फाइल app.js में है (index.html में कोई inline script नहीं), इसलिए CSP लग सका: script सिर्फ़ ऐप की अपनी फाइल + TradingView, cdnjs (pdf.js), jsDelivr (Tesseract) से चलते हैं। किसी और होस्ट की script या ज़बरदस्ती डाली गई inline script ब्लॉक (टेस्टेड)।
+  ⚠ असली फोन पर चार्ट/PDF/OCR एक बार ज़रूर जाँचें। अगर कुछ न चले तो index.html की CSP meta लाइन हटाकर दोबारा देखें और मुझे बताएँ।
+- नया बटन "🧹 इस फोन से सारा डेटा/keys हटाएँ" (पूछकर): चैट, keys, शेल्फ, प्रगति, cache सब।
+- Worker URL में username:password वाला URL अब मना; http:// पहले से मना।
+- APK workflow: android:allowBackup=false (Google backup से API keys बाहर न जाएँ); capacitor allowMixedContent=false।
+- service-worker और build-www.js में app.js जुड़ा।
+- याद रखें: Direct mode में key फोन की localStorage में रहती है। ज़्यादा सुरक्षा चाहिए तो Worker mode (keys Cloudflare secrets में)।
+- 9 नए e2e + 4 नए source टेस्ट।
+
+V26.0 (सेव / इम्पोर्ट / शेयर — Android पर भी)
+- समस्या: Android WebView में <a download> से फाइल सेव नहीं होती थी, इसलिए "चैट JSON" और "PDF/प्रिंट" फोन पर काम नहीं करते। अब APK में Capacitor Filesystem + Share plugin से फाइल बनकर शेयर-विंडो खुलती है (Drive / WhatsApp / Files में सेव)। browser में पहले की तरह सीधी डाउनलोड।
+- plugin न मिले तो टेक्स्ट कॉपी हो जाता है और साफ़ संदेश दिखता है।
+- "PDF / प्रिंट" बटन अब "टेक्स्ट / PDF": फोन पर पढ़ने लायक .txt transcript; browser में प्रिंट।
+- नया: "चैट इम्पोर्ट" (JSON): पुराना एक्सपोर्ट (V21 का भी) और नया दोनों पढ़ता है, गलत/system entries छाँटता है, डुप्लिकेट नहीं बनाता, 5MB सीमा।
+- एक्सपोर्ट अब मौजूदा + सभी पुरानी चैट रखता है।
+- हर जवाब पर "↗ शेयर"।
+- package.json में @capacitor/filesystem और @capacitor/share जुड़े (npm install पर आ जाएँगे)।
+- 12 नए e2e टेस्ट।
+
+V25.0 (कई चैट)
+- पहले: सिर्फ़ एक ही चैट थी, "साफ़ करो" का मतलब पुरानी बातें खो देना। अब चैट स्क्रीन पर "＋" (नई चैट) और "🕘" (पुरानी चैट)।
+- नई चैट दबाने पर मौजूदा चैट अपने-आप सेव हो जाती है (पहले सवाल से नाम बनता है)। अधिकतम 30 पुरानी चैट।
+- पुरानी चैट की सूची: खोज, खोलना (मौजूदा चैट अदला-बदली में सेव), एक-एक हटाना, "सभी हटाएँ" (पूछकर)।
+- जवाब चल रहा हो तब नई चैट/खोलना मना (डेटा गड़बड़ न हो)।
+- स्टोरेज भर जाए तो अब चुपचाप फेल होने की जगह चेतावनी दिखती है।
+- पुरानी gtn15_chat की चैट वैसी ही चलती है (migration की ज़रूरत नहीं); बिगड़ा हुआ JSON होने पर ऐप क्रैश नहीं होता (टेस्टेड)।
+- 11 नए e2e टेस्ट।
+
+V24.0 (जवाब पढ़ने में आसान + कॉपी/फिर से)
+- AI के जवाब में अब **मोटा**, *तिरछा*, `कोड`, ``` कोड ब्लॉक ```, # शीर्षक, सूची (• और 1.), तालिका (| |) और https लिंक सही दिखते हैं। स्ट्रीमिंग के दौरान सादा टेक्स्ट, खत्म होने पर सजा हुआ।
+- सुरक्षा: renderer में innerHTML नहीं है। जवाब में <img onerror> या javascript: लिंक हो तो भी नहीं चलता (टेस्टेड)।
+- हर जवाब पर "📋 कॉपी" (असली markdown टेक्स्ट कॉपी होता है) और आख़िरी जवाब पर "↻ फिर से" (वही सवाल दोबारा, पुराना जवाब बदल जाता है)।
+- पुरानी सेव की हुई चैट भी खोलने पर सजे हुए रूप में दिखती है।
+- 10 नए e2e टेस्ट।
+
+V23.0 (Android बैक बटन + नेविगेशन)
+- पहले: फोन का बैक बटन दबाते ही ऐप बंद हो जाता था। अब हर स्क्रीन history में जुड़ती है; बैक = पिछली स्क्रीन, होम पर बैक = ऐप बंद।
+- ऐप के "←" बटन भी उसी history से चलते हैं (चैट → टूल्स → ← करने पर लूप नहीं बनता)।
+- नए e2e टेस्ट: hardware back, टूल से चैट खोलकर बैक, ← बटन।
+
+V22.0 (मिक + Android build भरोसेमंद)
+- Mic: Capacitor.Plugins में SpeechRecognition न मिले तो registerPlugin('SpeechRecognition') से अपने-आप जुड़ता है (plain-HTML Capacitor ऐप में यही सबसे आम गड़बड़ी है)।
+- APK workflow: Android 11+ के लिए <queries> (android.speech.RecognitionService) अपने-आप जुड़ता है; इसके बिना माइक "उपलब्ध नहीं" दिख सकता है।
+- माइक की अनुमति न मिलने / सेवा न होने पर साफ़ हिंदी संदेश।
+- नया: scripts/bump-version.js (एक कमांड से सभी जगह version), टेस्ट अब version अपने-आप package.json से पढ़ते हैं।
+- नए e2e टेस्ट: registerPlugin fallback, अनुमति अस्वीकार।
+
+V21.0 (ऐप खुलने की गति)
+- tools-data.js (160KB) और forex-data.js (21KB) अब शुरुआत में लोड नहीं होते; सिर्फ़ "टूल्स"/"फॉरेक्स सीखें" खोलने पर लोड होते हैं (पहले ~176KB हर बार शुरू में parse होता था; अब शुरुआत में ~43KB index.html)।
+- Service worker stale-while-revalidate: cache से तुरंत खुलता है, पीछे से अपडेट; पूरी तरह ऑफ़लाइन reload भी टेस्ट किया।
+- Worker warm-up: ऐप खुलते ही /health + preconnect, ताकि पहले सवाल पर कनेक्शन तैयार मिले (ऐप दोबारा सामने आने पर भी, 2 मिनट में एक बार)।
+- Google Fonts अब render-blocking नहीं (पहले fonts धीमे होने पर पूरा पेज रुकता था)।
+- नए Chromium टेस्ट: lazy-load, warm-up, preconnect, SW cache, असली offline reload।
+- Version 21.0.0
+
+V17.0  (फोकस: APK build + असली डिवाइस टेस्ट की तैयारी)
+- Fix: capacitor webDir "." था -> worker.js/tests/README भी APK में जाते। अब "www" और scripts/build-www.js सिर्फ़ ऐप फाइलें कॉपी करता है।
+- नया: .github/workflows/build-apk.yml (GitHub Actions से debug APK, बिना PC; mic permission अपने-आप जुड़ती है)।
+- नया: APK_BUILD_HINDI.txt, DEVICE_TEST_CHECKLIST_HINDI.txt (17 जाँचें)।
+- package.json: build:www, android:sync, android:apk scripts।
+- .gitignore (keystore, android/, www/)।
+- Version/cache 17.0.0; localStorage keys (gtn15_*) वही।
+- test-local.js: 30 mocked tests।
+
+
+V33.0 (2026-11-29)
+- Release/version alignment: package, Worker health version, service-worker cache, and Wrangler project name updated to 33.0.0.
+- Rebuilt the www/ deployable website bundle from source.
+- Added V33 Hindi deployment notes and a verified test-scope report.
+- Retained all V32 app functionality; no unverified live-service or APK claims.
+
+V35.0.0 — Single Worker + Native Backend URL Fix
+- Capacitor APK uses embedded Worker URL; no companion Server APK.
+- Added build-time backend URL injection for the single Android APK.
+- Added deployment and secret-management instructions.
+
+
+V36.0.0
+- Added safe one-time retry for transient network TypeErrors (never retries user cancellation or HTTP errors).
+- Improved actionable API error messages with HTTP status and request ID.
+- Added Worker health readiness diagnostics without exposing secrets.
+- Added chat-history corruption recovery and local diagnostics script.
+- Updated service-worker cache version to invalidate stale V35 shell.

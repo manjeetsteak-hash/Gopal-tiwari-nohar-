@@ -1,0 +1,2 @@
+यह पुराना V33 deployment guide है। V34 में वेबसाइट और AI Backend एक ही Cloudflare Worker deployment में हैं।
+कृपया DEPLOY_STEPS_V34_HINDI.txt का पालन करें। अलग Cloudflare Pages deployment की जरूरत नहीं है।

@@ -1,0 +1,7 @@
+V34.0.0
+- Chat-first startup: AI chat opens first; tools and sections move into a slide-out menu.
+- Single Cloudflare Worker deployment serves both static website assets and AI API.
+- Removed direct provider-key entry and direct frontend provider calls; API secrets stay server-side.
+- Android workflow builds one Nohar AI APK only; no companion/server APK dependency.
+- Kept existing market, forex academy, tools, library, history, voice, attachments, PWA and theme features.
+- Removed local .dev.vars from release packaging; version/cache/deployment metadata updated.

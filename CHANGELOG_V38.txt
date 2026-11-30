@@ -1,0 +1,7 @@
+V38.0.0 — Ultra-Fast Engine + 300 Forex Lessons
+- Chart-first TradingView rendering with deferred ticker-tape via requestIdleCallback and tradingview-widget.com preconnect.
+- Ultra-fast AI provider hedging (1600ms in Fast mode, 6000ms first-token timeout) for near-instant streaming responses.
+- Idle background pre-warming of 300 Forex Lessons and 293 Prompt Tools for zero-wait tab switching.
+- DocumentFragment batch DOM rendering and active-chip auto-centering in Forex Academy.
+- Bumped version across all configs, worker, service-worker, and tests to 38.0.0.
+- Fixed fxLevel dropdown selection persistence across lesson switches and updated export metadata version to 38.

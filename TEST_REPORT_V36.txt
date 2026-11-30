@@ -1,0 +1,24 @@
+GOPAL TIWARI NOHAR AI — V36 TEST REPORT
+Date: 2026-11-30
+
+IMPLEMENTED
+- Safe one-time retry for transient browser network TypeErrors. User aborts, offline state, and HTTP errors are not retried.
+- Actionable HTTP status hints (401/403/404/429/502/503/504) and Worker request ID in user-facing errors.
+- Worker /health readiness diagnostics: configured provider count, AI readiness, web-search readiness, auth configured flag, rate-limit mode. Secret values are never returned.
+- Corrupted/non-array local chat history is reset safely instead of crashing chat initialization.
+- Service worker cache bumped to v36 to invalidate V35 shell.
+- Added `npm run diagnose` for offline project checks without printing secret values.
+- Removed stale V34 OpenRouter referer metadata.
+
+LOCAL VALIDATION
+- npm test: PASS — 91/91 local source + mocked Worker tests.
+- npm run check: PASS — release checks OK (36.0.0).
+- npm run build:www: PASS — 11 website assets copied to www/.
+- node --check: PASS — worker.js, app.js, service-worker.js, scripts/diagnose.js, tests/e2e.js.
+- Browser E2E: NOT RUN — Playwright package/browser runtime is not installed in this environment (the command reports Playwright missing).
+- Cloudflare deployment: NOT performed; requires owner Cloudflare authorization.
+- Live provider calls/API-key validity/quota: NOT verified.
+- Android APK build and physical-device tests: NOT performed.
+
+LIMITS
+Self-recovery can retry transient network failures and provide diagnostics. It cannot create/replace paid API keys, restore quota, change account permissions, fix DNS/Cloudflare account state, or modify Android OS permissions without owner action.

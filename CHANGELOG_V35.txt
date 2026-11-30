@@ -1,0 +1,7 @@
+V35.0.0
+- Fixed critical Capacitor native backend selection: https://localhost is no longer mistaken for the AI Worker endpoint.
+- Added backend-config.js and configure-backend.js to embed the deployed Worker URL into the single Android APK at build time.
+- GitHub APK workflow now requires backend_url input and embeds it before web assets are built.
+- Updated Worker/package/service-worker version to 35.0.0.
+- Added Hindi deployment instructions for one Worker serving both website and AI backend.
+- Provider API keys remain Cloudflare Worker Secrets only; no keys are included in the APK/config.

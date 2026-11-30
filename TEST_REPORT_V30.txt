@@ -1,0 +1,4 @@
+V30.0 TEST REPORT
+node test-local.js : 81 PASS, 0 FAIL
+node tests/e2e.js  : 108 PASS, 0 FAIL (headless Chromium, mocked network)
+NOT tested: असली फोन, असली providers/keys, Android build (Gradle), native माइक, Cloudflare, TradingView, OCR।
